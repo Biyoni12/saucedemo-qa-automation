@@ -46,8 +46,10 @@ public class InventoryPage {
     }
 
     public void addItemsToCart(int count) {
-        for (int i = 0; i < count; i++) {
-            driver.findElements(addButtons).get(0).click();
+        for (int i = 1; i <= count; i++) {
+            wait.until(ExpectedConditions.elementToBeClickable(addButtons)).click();
+            wait.withMessage("Cart badge did not reach " + i + " after click " + i)
+                    .until(ExpectedConditions.textToBe(cartBadge, String.valueOf(i)));
         }
     }
 
