@@ -30,7 +30,7 @@ Failed steps found here are written up in `bug_reports.md`.
 1. Test one user at a time. Log out (menu at top left, then Logout) before the next user.
 2. Run the common flow (below) for every user. Do the extra checks listed for that user.
 3. Fill in **Actual result** and **Status** (Pass / Fail) for each step. Write what you really see, not what you expect.
-4. For every Fail: take a screenshot (Win+Shift+S) into `docs/screenshots/` and repeat the steps once to confirm it happens every time.
+4. For every Fail: take a screenshot (Win+Shift+S) into `docs/screenshots/users/<user>/` (file name `<step>_FAIL_<what it shows>_<test case>.png`) and a copy into the folder of that test case in `docs/screenshots/test-cases/` and repeat the steps once to confirm it happens every time.
 5. At the end, pick the 3 to 5 clearest, repeatable failures and write them up in `bug_reports.md`.
 
 ## Common flow (run for every user)
@@ -51,9 +51,32 @@ Failed steps found here are written up in `bug_reports.md`.
 
 Also try the checkout form with one field left empty (each field in turn) and note the error message.
 
+## Step to test case
+
+Each step is a test case in `test_cases.xlsx`, and each test case has a screenshot folder in `screenshots/test-cases/` (see [screenshots/README.md](screenshots/README.md)).
+
+| Step | Test case | Screenshot folder |
+|---|---|---|
+| A | TC01 (TC02 for locked_out_user) | `TC01-login-valid-credentials`, `TC02-login-locked-out-user` |
+| B | TC07, TC14 | `TC07-products-page-six-products`, `TC14-product-images-names-prices` |
+| C | TC09, TC10, TC15 | `TC09-sort-name-z-to-a`, `TC10-sort-price-low-to-high`, `TC15-sort-price-high-to-low` |
+| D | TC16 | `TC16-add-3-products-to-cart` |
+| E | TC17 | `TC17-remove-product` |
+| F | TC18 | `TC18-product-detail-page` |
+| G | TC19 | `TC19-cart-and-checkout-form` |
+| H | TC20 | `TC20-checkout-form-input` |
+| I | TC21 | `TC21-overview-totals` |
+| J | TC22 | `TC22-finish-order` |
+| K | TC23 | `TC23-logout` |
+| Empty checkout field | TC26 | `TC26-empty-last-name` |
+| Performance table | TC24 | `TC24-response-time` (no screenshots, stopwatch) |
+| visual_user pages | TC25 | `TC25-layout-and-alignment` |
+
 ## Results by user
 
 ### 1. standard_user (baseline)
+
+Screenshots: [`screenshots/users/standard_user/`](screenshots/users/standard_user/) (same files by test case: [screenshots index](screenshots/README.md#standard_user)).
 
 Purpose: record how the site works when nothing is wrong. All other users are compared with this.
 
@@ -78,6 +101,8 @@ Notes:
 
 ### 2. locked_out_user
 
+Screenshots: [`screenshots/users/locked_out_user/`](screenshots/users/locked_out_user/) (same files by test case: [screenshots index](screenshots/README.md#locked_out_user)).
+
 Extra check: login must be refused (already automated as a login test).
 
 | Step | Expected | Actual result | Status |
@@ -88,6 +113,8 @@ Notes:
 - The message contains "locked out", which is what the automated login test (TC02) checks for.
 
 ### 3. problem_user
+
+Screenshots: [`screenshots/users/problem_user/`](screenshots/users/problem_user/) (same files by test case: [screenshots index](screenshots/README.md#problem_user)).
 
 Focus: images, sorting, add/remove buttons, product detail page, checkout form fields.
 "Button 1 to 6" means the products in reading order on the 2-column Products page (left to right, top to bottom), sorted Name (A to Z): 1 Backpack, 2 Bike Light, 3 Bolt T-Shirt, 4 Fleece Jacket, 5 Onesie, 6 Test.allTheThings() T-Shirt (Red).
@@ -112,6 +139,8 @@ Notes:
 
 ### 4. performance_glitch_user
 
+Screenshots: none (TC24, see [`screenshots/users/performance_glitch_user/`](screenshots/users/performance_glitch_user/)). This user was tested with a stopwatch, and the times are in the table below.
+
 Focus: speed. Times were measured with a phone stopwatch.
 
 | Measurement | standard_user (seconds) | performance_glitch_user (seconds) |
@@ -134,6 +163,8 @@ Notes:
 - Slow responses are listed under "Other failures" in `bug_reports.md`.
 
 ### 5. error_user
+
+Screenshots: [`screenshots/users/error_user/`](screenshots/users/error_user/) (same files by test case: [screenshots index](screenshots/README.md#error_user)).
 
 Focus: buttons that do nothing or show errors, and checkout failures.
 "Button 1 to 6" is numbered the same way as for `problem_user`.
@@ -158,6 +189,8 @@ Notes:
 - Failed steps D, E, H and J are written up or listed in `bug_reports.md`.
 
 ### 6. visual_user
+
+Screenshots: [`screenshots/users/visual_user/`](screenshots/users/visual_user/) (same files by test case: [screenshots index](screenshots/README.md#visual_user)).
 
 Focus: how the pages look, not whether they work. Each page is compared with `standard_user`.
 

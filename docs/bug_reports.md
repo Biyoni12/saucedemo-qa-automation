@@ -29,6 +29,11 @@ Smaller failures are listed under [Other failures](#other-failures).
 - Actual result: While the Last Name is typed, the letters go into the First Name field and replace its text. Only the last letter typed stays there (First Name shows "r") and Last Name stays empty. Postal Code keeps its text. Continue shows "Error: Last Name is required", so the Overview page cannot be reached and the order cannot be completed.
 - Severity: High (a main task, completing an order, is blocked)
 - Repeatable: Yes (2 of 2 tries; on the second try First Name showed "user" and Last Name was still empty)
+- Screenshots:
+  - First Name shows only the last letter typed:
+    ![BUG-001 First Name shows only the last letter typed](screenshots/bugs/bug-001-problem-user-1-first-name-overwritten.png)
+  - Error: Last Name is required:
+    ![BUG-001 Error: Last Name is required](screenshots/bugs/bug-001-problem-user-2-last-name-required-error.png)
 
 ---
 
@@ -43,6 +48,11 @@ Smaller failures are listed under [Other failures](#other-failures).
 - Actual result: The order was not completed in any of 3 attempts. Attempt 1: the Login page opened with the error "Epic sadface: You can only access '/checkout-complete.html' when you are logged in", although the user was logged in. Attempts 2 and 3: the Finish button did nothing.
 - Severity: High (the user cannot finish an order)
 - Repeatable: Yes (the order failed in 3 of 3 attempts, but the failure was different in attempt 1)
+- Screenshots:
+  - Overview page before clicking Finish:
+    ![BUG-002 Overview page before clicking Finish](screenshots/bugs/bug-002-error-user-1-overview-before-finish.png)
+  - Finish opens the Login page with an error:
+    ![BUG-002 Finish opens the Login page with an error](screenshots/bugs/bug-002-error-user-2-finish-redirects-to-login.png)
 
 ---
 
@@ -56,6 +66,11 @@ Smaller failures are listed under [Other failures](#other-failures).
 - Actual result: Clicking Sauce Labs Backpack opened the Sauce Labs Fleece Jacket page ($49.99). Clicking Sauce Labs Fleece Jacket opened a page titled "ITEM NOT FOUND" with the dog picture, the text "We're sorry, but your call could not be completed as dialled..." and the price "$√-1".
 - Severity: Medium (the user can go back and continue, but cannot view the right product)
 - Repeatable: Not recorded
+- Screenshots:
+  - Backpack opens the Fleece Jacket page:
+    ![BUG-003 Backpack opens the Fleece Jacket page](screenshots/bugs/bug-003-problem-user-1-backpack-opens-fleece-jacket.png)
+  - Fleece Jacket opens ITEM NOT FOUND:
+    ![BUG-003 Fleece Jacket opens ITEM NOT FOUND](screenshots/bugs/bug-003-problem-user-2-fleece-jacket-item-not-found.png)
 
 ---
 
@@ -69,6 +84,13 @@ Smaller failures are listed under [Other failures](#other-failures).
 - Actual result: Only the Backpack, Bike Light and Onesie buttons changed to Remove. The other 3 Add to cart buttons (Bolt T-Shirt, Fleece Jacket, Test.allTheThings() T-Shirt) did nothing. The badge showed 1, 2, 3 correctly for the 3 items added. Clicking Remove did not change the button back to Add to cart, and the badge stayed at 3 (for `error_user`, Remove did not work on any item after several tries).
 - Severity: Medium (the user can still buy the 3 items that can be added, but cannot add the others or remove any)
 - Repeatable: Not recorded (Remove was tried several times for `error_user`)
+- Screenshots:
+  - problem_user: only 3 Add to cart buttons work:
+    ![BUG-004 problem_user: only 3 Add to cart buttons work](screenshots/bugs/bug-004-problem-user-1-add-to-cart-only-3-work.png)
+  - problem_user: Remove does not change the button back:
+    ![BUG-004 problem_user: Remove does not change the button back](screenshots/bugs/bug-004-problem-user-2-remove-does-not-work.png)
+  - error_user: only 3 Add to cart buttons work:
+    ![BUG-004 error_user: only 3 Add to cart buttons work](screenshots/bugs/bug-004-error-user-add-to-cart-only-3-work.png)
 
 ---
 
@@ -82,12 +104,21 @@ Smaller failures are listed under [Other failures](#other-failures).
 - Actual result: The Products page shows different prices: Backpack $77.36, Bike Light $97.39, Bolt T-Shirt $64.57, Fleece Jacket $32.39, Onesie $12.04, Test.allTheThings() T-Shirt $17.37. The prices change after every sort and do not follow the sort order (for example Price low to high showed $20.71, $45.84, $22.46, $55.56, $82.89, $24.88). The cart shows the correct prices, which differ from the Products page.
 - Severity: Medium (the order flow still works, but the customer cannot trust the displayed prices)
 - Repeatable: Yes (the prices were different on every page view)
+- Screenshots:
+  - Products page with wrong prices:
+    ![BUG-005 Products page with wrong prices](screenshots/bugs/bug-005-visual-user-1-products-page-wrong-prices.png)
+  - Prices change after sorting Name (Z to A):
+    ![BUG-005 Prices change after sorting Name (Z to A)](screenshots/bugs/bug-005-visual-user-2-sort-name-z-to-a-prices-change.png)
+  - Price (low to high) is not in price order:
+    ![BUG-005 Price (low to high) is not in price order](screenshots/bugs/bug-005-visual-user-3-sort-price-low-to-high-wrong-order.png)
+  - Cart shows the correct prices:
+    ![BUG-005 Cart shows the correct prices](screenshots/bugs/bug-005-visual-user-4-cart-correct-prices.png)
 
 ---
 
 ## Other failures
 
-Failures found during testing that are not written up as full reports above.
+Failures found during testing that are not written up as full reports above. Screenshots for each step are in `screenshots/users/<user>/` (same files by test case in `screenshots/test-cases/`). See [screenshots/README.md](screenshots/README.md).
 
 | User | Where | What happened | Severity |
 |---|---|---|---|
