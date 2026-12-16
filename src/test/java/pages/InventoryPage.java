@@ -53,6 +53,15 @@ public class InventoryPage {
         }
     }
 
+    public int addEveryProductToCart() {
+        List<String> ids = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(addButtons))
+                .stream().map(e -> e.getAttribute("data-test")).toList();
+        for (String id : ids) {
+            driver.findElement(By.cssSelector("[data-test='" + id + "']")).click();
+        }
+        return ids.size();
+    }
+
     public int getCartCount() {
         List<WebElement> badges = driver.findElements(cartBadge);
         return badges.isEmpty() ? 0 : Integer.parseInt(badges.get(0).getText());
