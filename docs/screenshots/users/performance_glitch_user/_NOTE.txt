@@ -1,0 +1,2 @@
+No screenshots. This user was tested with a phone stopwatch (test case TC24).
+Times are in docs/manual_test_execution.md: login about 5 s, sorting about 4.8 s (standard_user: 0 s).
